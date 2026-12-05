@@ -1,0 +1,25 @@
+Operating Systems - Lecture 5: Deadlocks
+
+1. Definition of Deadlock
+A deadlock is a situation in which a set of blocked processes each holds a resource and waits to acquire a resource held by another process in the set. Because every process is waiting on another, none of the processes can proceed, release their resources, or finish execution.
+
+2. System Model and Resource Allocation
+A system consists of a finite number of resources distributed among competing processes. Resources are partitioned into types (such as CPU cycles, memory space, I/O devices, mutex locks, and semaphores). Each resource type has a number of identical instances. Under normal operation, a process uses a resource in three phases: Request, Use, and Release.
+
+3. Four Necessary Conditions for Deadlock (Coffman Conditions)
+A deadlock situation can arise if and only if the following four conditions hold simultaneously in a system:
+- Mutual Exclusion: At least one resource must be held in a non-sharable mode. Only one process at a time can use the resource.
+- Hold and Wait: A process must be holding at least one resource and waiting to acquire additional resources that are currently being held by other processes.
+- No Preemption: Resources cannot be forcibly taken away from a process; a resource can be released only voluntarily by the process holding it after that process has completed its task.
+- Circular Wait: A closed chain of processes {P0, P1, ..., Pn} exists such that P0 is waiting for a resource held by P1, P1 is waiting for a resource held by P2, and Pn is waiting for a resource held by P0.
+
+4. Resource-Allocation Graph (RAG)
+Deadlocks can be described precisely using a directed graph called a Resource-Allocation Graph. Vertices are partitioned into Processes (circles) and Resource Types (rectangles with dots for instances). A request edge Pi -> Rj indicates process Pi requested an instance of Rj. An assignment edge Rj -> Pi indicates an instance of Rj has been allocated to Pi.
+If the graph contains no cycles, then no process is deadlocked. If the graph contains a cycle and each resource type has only a single instance, then a deadlock has occurred. If each resource type has multiple instances, a cycle is a necessary but not sufficient condition for deadlock.
+
+5. Methods for Handling Deadlocks
+There are four primary strategies to deal with deadlocks:
+- Deadlock Prevention: Ensure that at least one of the four necessary Coffman conditions cannot hold. For example, requiring a process to request all resources upfront eliminates Hold and Wait, while imposing a total ordering on resource types prevents Circular Wait.
+- Deadlock Avoidance: The OS receives advance information about the maximum resources each process will need. Using this information, an algorithm like Banker's Algorithm checks whether granting a request leaves the system in a safe state. A safe state guarantees there exists a safe sequence in which all processes can complete.
+- Deadlock Detection and Recovery: Allow deadlocks to occur, periodically run a detection algorithm (wait-for graph for single-instance resources or matrix reduction for multiple instances), and recover by terminating processes or preempting resources.
+- Ignore the Problem (Ostrich Algorithm): Pretend deadlocks never occur. Used by many general-purpose operating systems such as UNIX and Windows when deadlocks are rare and prevention overhead is high.
