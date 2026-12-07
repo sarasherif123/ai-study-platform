@@ -1,0 +1,15 @@
+Data Structures & Algorithms - Lecture 1: Binary Search Trees
+
+1. Tree Terminology
+A tree is a hierarchical non-linear data structure consisting of nodes connected by edges. The topmost node is the root. Nodes with no children are called leaf nodes. The depth of a node is the length of the path from the root to that node, and the height of a tree is the maximum depth among all nodes.
+
+2. Binary Search Tree (BST) Property
+A Binary Search Tree is a binary tree where for every node X:
+- All keys in the left subtree of X are strictly less than X's key.
+- All keys in the right subtree of X are strictly greater than X's key.
+Because of this ordering property, an inorder traversal (Left, Root, Right) of a BST produces all keys in sorted ascending order.
+
+3. Operations and Complexity
+- Search, Insert, and Delete take O(h) time, where h is the height of the tree.
+- In a balanced BST (such as an AVL tree or Red-Black tree), h = O(log n), guaranteeing O(log n) worst-case search, insertion, and deletion.
+- In a skewed (unbalanced) BST created by inserting sorted keys sequentially, h = O(n), degrading performance to O(n) like a linked list.

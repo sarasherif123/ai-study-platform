@@ -1,0 +1,6 @@
+Computer Networks - Student Revision Sheet: TCP Congestion Control
+
+1. Congestion Control Phases
+- Slow Start: Congestion window (cwnd) starts small (1 MSS) and doubles every RTT until reaching the slow start threshold (ssthresh).
+- Congestion Avoidance: Once cwnd reaches ssthresh, cwnd grows linearly by roughly 1 MSS per RTT to avoid network overload.
+- Fast Retransmit & Fast Recovery: Receiving 3 duplicate ACKs triggers immediate retransmission of the lost segment without waiting for a timeout.

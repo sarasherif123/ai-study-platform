@@ -1,0 +1,17 @@
+Operating Systems - Lecture 3: CPU Scheduling
+
+1. Basic Concepts
+CPU scheduling determines which ready process in memory gets assigned to the CPU core. A process execution alternates between a CPU burst and an I/O burst. Scheduling can be non-preemptive (a process keeps the CPU until it terminates or blocks) or preemptive (the OS can interrupt a running process).
+
+2. Scheduling Criteria
+- CPU Utilization: Keep the CPU as busy as possible (typically 40% to 90%).
+- Throughput: Number of processes completed per unit time.
+- Turnaround Time: Total time from submission to completion of a process.
+- Waiting Time: Total time a process spends waiting in the ready queue.
+- Response Time: Time from submission of a request until the first response is produced.
+
+3. Common Scheduling Algorithms
+- First-Come, First-Served (FCFS): Non-preemptive queue; simple to implement but suffers from the Convoy Effect where short processes wait behind one long CPU-bound process.
+- Shortest-Job-First (SJF): Selects the process with the smallest next CPU burst. Optimal for minimizing average waiting time, though exact burst lengths must be predicted via exponential averaging. Preemptive SJF is called Shortest-Remaining-Time-First (SRTF).
+- Round Robin (RR): Designed for time-sharing systems. Each process gets a small fixed time quantum (q, typically 10-100 ms). If q is too large, RR behaves like FCFS; if q is too small, context-switch overhead dominates.
+- Priority Scheduling: Each process is assigned a priority. Can cause starvation of low-priority processes, which is solved by Aging (gradually increasing priority of waiting processes).
